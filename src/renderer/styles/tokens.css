@@ -1,0 +1,42 @@
+/*
+ * The interface is graphite. Colour belongs to the names: a real name is always
+ * rose, a replacement name always teal. The primary button is teal as well,
+ * because it leads to the replacements; errors are orange, far from the rose.
+ */
+:root {
+  color-scheme: light dark;
+
+  --real: light-dark(#c9173f, #ff8099);
+  --replacement: light-dark(#0b6b64, #56cbbd);
+  --error: light-dark(#a8470a, #ffa566);
+
+  --window: light-dark(#ffffff, #1e1e20);
+  --sidebar: light-dark(#ececee, #29292c);
+  --raised: light-dark(#ffffff, #2c2c2f);
+  --subtle: light-dark(#f5f5f7, #28282b);
+
+  --ink: light-dark(#1d1d1f, #ececee);
+  --ink-secondary: light-dark(#5c5c61, #a9a9af);
+  --ink-quiet: light-dark(#6f6f74, #a0a0a6);
+
+  --line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.11));
+  --control-line: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.17));
+  --hover: light-dark(rgb(0 0 0 / 0.045), rgb(255 255 255 / 0.06));
+  --pressed: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.12));
+  --control: light-dark(#ffffff, #3a3a3e);
+  --control-track: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.28));
+  --tick: light-dark(#66666b, #b9b9bf);
+  --tick-mark: light-dark(#ffffff, #1e1e20);
+  --primary: light-dark(#0b6b64, #11786f);
+  --primary-pressed: light-dark(#08544e, #0d625b);
+
+  --focus: light-dark(#77777d, #a2a2a8);
+
+  --radius: 6px;
+  --gutter: 20px;
+  --control-height: 24px;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}

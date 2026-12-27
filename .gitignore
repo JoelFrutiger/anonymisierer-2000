@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+dist/
+out/
+release/
+resources/model/
+*.log
+.DS_Store

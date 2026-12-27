@@ -1,0 +1,356 @@
+.person-table {
+  --gender-width: 192px;
+  container-type: inline-size;
+}
+
+.person-grid {
+  display: grid;
+  grid-template-columns:
+    16px 18px minmax(0, 1fr) minmax(0, 1fr) var(--gender-width)
+    24px minmax(0, 1fr) minmax(0, 1fr) 24px 40px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 0 var(--gutter) 0 12px;
+}
+
+@container (width < 860px) {
+  .person-grid {
+    --gender-width: 82px;
+  }
+
+  .segment-full {
+    display: none;
+  }
+
+  .segment-short {
+    display: inline;
+  }
+}
+
+.table-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--window);
+}
+
+.table-head .person-grid {
+  height: 26px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.person {
+  border-bottom: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 34px;
+}
+
+.person-row {
+  grid-template-rows: 33px;
+}
+
+.person-row:hover {
+  background: light-dark(rgb(0 0 0 / 0.02), rgb(255 255 255 / 0.025));
+}
+
+/* The names carry the table: the gender shows its control only where the user is. */
+.person .segmented {
+  background: none;
+}
+
+.person .segmented label:has(:checked) {
+  background: var(--hover);
+  box-shadow: none;
+}
+
+.person-row:is(:hover, :focus-within) .segmented {
+  background: var(--control-track);
+}
+
+.person-row:is(:hover, :focus-within) .segmented label:has(:checked) {
+  background: light-dark(#fff, #5b5b60);
+  box-shadow: 0 0.5px 2px rgb(0 0 0 / 0.22);
+}
+
+.disclosure {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-secondary);
+}
+
+.disclosure .icon {
+  transition: transform 120ms ease-out;
+}
+
+.disclosure[aria-expanded='true'] .icon {
+  transform: rotate(90deg);
+}
+
+/* The text of the field stands exactly below the column heading. */
+.name-input {
+  display: block;
+  width: calc(100% + 6px);
+  height: 24px;
+  margin-left: -6px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  text-overflow: ellipsis;
+}
+
+.name-input:hover {
+  border-color: var(--control-line);
+}
+
+.name-input:focus {
+  background: var(--control);
+}
+
+.name-input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+[data-enabled='false'] :is(.replacement-name, .numeric) {
+  color: var(--ink-quiet);
+}
+
+[data-enabled='false'] .arrow {
+  opacity: 0.4;
+}
+
+.person-row .arrow {
+  justify-self: center;
+}
+
+.messages {
+  padding-bottom: 7px;
+  color: var(--ink-secondary);
+  font-size: 11px;
+}
+
+.messages-real {
+  grid-column: 3 / 6;
+}
+
+.messages-replacement {
+  grid-column: 7 / -1;
+}
+
+.messages p {
+  display: flex;
+  gap: 5px;
+}
+
+.messages p[role] {
+  display: block;
+}
+
+.messages .icon {
+  margin-top: 2px;
+}
+
+.messages [data-level='error'] {
+  color: var(--error);
+}
+
+.section-row {
+  align-items: start;
+  padding-top: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-select {
+  grid-column: 2;
+  margin-top: 2px;
+}
+
+.section-text {
+  grid-column: 3 / -1;
+}
+
+.section-text p {
+  color: var(--ink-secondary);
+}
+
+/* Opened row */
+
+.person-details {
+  padding: 2px var(--gutter) 16px 62px;
+}
+
+.person-details section {
+  margin-top: 14px;
+}
+
+.person-details h3 {
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.person-details h3 span {
+  margin-left: 4px;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.reasons {
+  color: var(--ink-secondary);
+}
+
+/* The name stands in the middle of its context, one below the other. */
+.occurrences li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr) 132px;
+  line-height: 22px;
+  white-space: pre;
+  user-select: text;
+}
+
+/* Written backwards so that the text is cut off on the left, far from the name. */
+.occurrences .before {
+  direction: rtl;
+  overflow: hidden;
+  color: var(--ink-secondary);
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.occurrences .before span {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.occurrences .real-name {
+  font-weight: 600;
+}
+
+.occurrences .after,
+.occurrences .source {
+  overflow: hidden;
+  color: var(--ink-secondary);
+  text-overflow: ellipsis;
+}
+
+.occurrences .source {
+  margin-left: 16px;
+  color: var(--ink-quiet);
+  font-size: 11px;
+}
+
+.spellings li {
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+
+.spellings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-spelling {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.add-spelling .text-field {
+  width: 180px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Footer */
+
+.output-settings {
+  flex: 1;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  margin-right: 16px;
+}
+
+.output-settings > :nth-child(odd) {
+  text-align: right;
+}
+
+.output-value {
+  display: flex;
+  height: var(--control-height);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.footer-submit {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.footer-hints {
+  display: flex;
+  gap: 14px;
+}
+
+.footer-hints:empty {
+  display: none;
+}
+
+.footer-submit .footer-message {
+  margin: 0;
+}
+
+.footer-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--error);
+}
+
+.undo-bar {
+  position: sticky;
+  z-index: 2;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 10px;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-top: auto;
+  padding: 7px 7px 7px 14px;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 0.5px var(--control-line),
+    0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.undo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
